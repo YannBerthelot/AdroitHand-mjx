@@ -47,6 +47,12 @@ dev = [
     "ruff>=0.11.6",
     "mypy>=1.10",
 ]
+# JAX on CUDA, for the learning curves and the checks on a GPU: uv sync
+# --group cuda.
+cuda = ["jax[cuda12]"]
+# PlaygroundTask and the learning curves (mujoco_playground, brax and theirs),
+# apart from dev so that a dev install stays light: uv sync --group playground.
+playground = ["adroithand-mjx[playground]"]
 
 [build-system]
 requires = ["uv_build>=0.8"]
