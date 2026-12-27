@@ -23,8 +23,8 @@ import numpy as np
 import pytest
 from gymnasium_robotics.utils import rotations as reference_rotations
 
-from conftest import DENSE_IDS, SPARSE_IDS, c_spread, gymnasium_steps
 from adroithand_mjx import TASKS, make
+from conftest import DENSE_IDS, SPARSE_IDS, c_spread, gymnasium_steps
 
 # MuJoCo Warp runs in float32: 7 digits on values of order 1 to 100 (Hammer's
 # dense reward reaches 100), and the contact and noslip solvers stop on their
