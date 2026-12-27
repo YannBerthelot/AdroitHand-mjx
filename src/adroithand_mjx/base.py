@@ -12,6 +12,7 @@ import jax.numpy as jnp
 import mujoco
 import numpy as np
 from mujoco import mjx
+from mujoco.mjx.third_party.mujoco_warp import OverflowType
 
 ASSETS = Path(__file__).parent / "assets" / "adroit_hand"
 
@@ -53,25 +54,59 @@ class State:
         return dataclasses.replace(self, **changes)
 
 
+# MuJoCo Warp's overflow bits for work dropped for lack of room, which leave
+# the physics wrong (C MuJoCo grows its buffers instead). The solver's
+# iteration limits (ITERATIONS, LS_ITERATIONS) are not among them: C stops
+# at the same limits without a word. BADQACC, a qacc out of range, is left
+# out too: C answers it by resetting the data, a separate question.
+ROOM_OVERFLOWS = int(
+    OverflowType.NEFC
+    | OverflowType.NJMAX_NNZ
+    | OverflowType.BROADPHASE
+    | OverflowType.NARROWPHASE
+    | OverflowType.CCD
+    | OverflowType.HFIELD
+    | OverflowType.EPA_HORIZON
+    | OverflowType.CONTACT_MATCH
+    | OverflowType.TACTILE
+)
+
+
 def stop_if_overflowed(
-    contacts: jax.Array, contact_room: jax.Array, rows: jax.Array, row_room: jax.Array
+    contacts: jax.Array,
+    contact_room: jax.Array,
+    rows: jax.Array,
+    row_room: jax.Array,
+    dropped: jax.Array,
 ) -> None:
     """Raises, when the jitted program runs, if a step needed more contact
-    slots than the shared buffer holds, or a world more constraint rows than
-    it has room for. The host callback runs only on a step that overflowed
-    (one on every step cost Ajax's SAC 38% of its speed in gymnasium-mjx)."""
-    overflowed = (jnp.max(contacts) > jnp.min(contact_room)) | (
-        jnp.max(rows) > jnp.min(row_room)
+    slots than the shared buffer holds, a world more constraint rows than
+    it has room for, or MuJoCo Warp flagged other work it dropped for lack
+    of room (dropped: its overflow bits of ROOM_OVERFLOWS). The host callback
+    runs only on a step that overflowed (one on every step cost Ajax's SAC
+    38% of its speed in gymnasium-mjx)."""
+    overflowed = (
+        (jnp.max(contacts) > jnp.min(contact_room))
+        | (jnp.max(rows) > jnp.min(row_room))
+        | jnp.any(dropped)
     )
 
     def report(pending: jax.Array) -> jax.Array:
-        jax.debug.callback(raise_overflow, contacts, contact_room, rows, row_room)
+        jax.debug.callback(
+            raise_overflow, contacts, contact_room, rows, row_room, dropped
+        )
         return jnp.zeros_like(pending)
 
     jax.lax.while_loop(lambda pending: pending, report, overflowed)
 
 
-def raise_overflow(contacts, contact_room, rows, row_room) -> None:
+def raise_overflow(contacts, contact_room, rows, row_room, dropped) -> None:
+    if bits := int(np.bitwise_or.reduce(np.ravel(dropped))):
+        kinds = [kind.name for kind in OverflowType if kind & bits and kind.name]
+        raise ValueError(
+            f"MuJoCo Warp dropped work for lack of room ({', '.join(kinds)}):"
+            " step fewer environments at once."
+        )
     if np.max(contacts) > np.min(contact_room):
         raise ValueError(
             f"MuJoCo Warp dropped contacts: a step needed {np.max(contacts)}"
@@ -398,7 +433,10 @@ class AdroitTask:
 
     def check_warp_room(self, data: mjx.Data, used: tuple) -> None:
         warp = data._impl
-        stop_if_overflowed(used[0], warp.naconmax, used[1], warp.njmax)
+        # The flags of a world last until its next reset: those at the end of
+        # the step cover all its substeps.
+        dropped = warp.overflow & ROOM_OVERFLOWS
+        stop_if_overflowed(used[0], warp.naconmax, used[1], warp.njmax, dropped)
 
     def step(self, state: State, action: jax.Array) -> State:
         action = jnp.clip(action, -1.0, 1.0)
