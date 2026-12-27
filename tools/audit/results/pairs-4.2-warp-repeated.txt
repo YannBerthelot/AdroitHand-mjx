@@ -1,0 +1,22 @@
+   Devices:
+   Kernel cache:
+== AdroitHandDoor-v2 (warp, MuJoCo 4.2.0, 200 poses)
+  BOX-BOX            C   337  missing  213  extra    0  max |dist| 5.6e-02  |pos| 8.5e-02  |normal| 4.3e-03
+  CAPSULE-BOX        C   593  missing    0  extra    0  max |dist| 1.6e-07  |pos| 1.6e-07  |normal| 5.2e-06
+  CAPSULE-CAPSULE    C   325  missing    0  extra    0  max |dist| 1.1e-07  |pos| 2.1e-07  |normal| 2.6e-05
+  CAPSULE-CYLINDER   C   150  missing    0  extra    0  max |dist| 1.7e-06  |pos| 1.4e-04  |normal| 1.3e-02
+  CYLINDER-BOX       C    19  missing    0  extra    0  max |dist| 4.4e-07  |pos| 1.0e-06  |normal| 4.3e-04
+== AdroitHandHammer-v2 (warp, MuJoCo 4.2.0, 200 poses)
+  CAPSULE-BOX        C   163  missing    0  extra    0  max |dist| 1.2e-07  |pos| 1.1e-07  |normal| 4.4e-06
+  CAPSULE-CAPSULE    C   398  missing    0  extra    0  max |dist| 1.0e-07  |pos| 2.3e-07  |normal| 5.4e-05
+  CYLINDER-BOX       C   188  missing    0  extra    0  max |dist| 1.5e-08  |pos| 4.9e-08  |normal| 0.0e+00
+== AdroitHandPen-v2 (warp, MuJoCo 4.2.0, 200 poses)
+  CAPSULE-CAPSULE    C   291  missing    0  extra    0  max |dist| 5.0e-08  |pos| 2.1e-07  |normal| 1.3e-04
+  CAPSULE-CYLINDER   C   280  missing    0  extra    0  max |dist| 7.9e-07  |pos| 6.2e-05  |normal| 2.7e-02
+  CYLINDER-BOX       C   227  missing    0  extra    0  max |dist| 3.7e-04  |pos| 4.5e-03  |normal| 3.9e-02
+== AdroitHandRelocate-v2 (warp, MuJoCo 4.2.0, 200 poses)
+  BOX-BOX            C    53  missing   35  extra    0  max |dist| 3.6e-02  |pos| 5.9e-02  |normal| 1.8e-06
+  CAPSULE-BOX        C   117  missing    0  extra    0  max |dist| 8.5e-08  |pos| 1.6e-07  |normal| 1.8e-06
+  CAPSULE-CAPSULE    C   265  missing    0  extra    0  max |dist| 1.0e-07  |pos| 2.6e-07  |normal| 2.1e-05
+  SPHERE-BOX         C   203  missing    0  extra    0  max |dist| 5.1e-08  |pos| 3.0e-08  |normal| 8.8e-07
+  SPHERE-CAPSULE     C     5  missing    0  extra    0  max |dist| 8.7e-08  |pos| 8.6e-08  |normal| 3.7e-06

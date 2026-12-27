@@ -1,0 +1,25 @@
+Largest qpos gap from C at the model's settings, median (max) over 10 starts under uniform random actions. Contact steps: the share of steps with a contact on either side. Growth: the median ratio of successive gaps over contact-free steps (count). Past 1e-3: the starts whose gap passes 1e-3, and the median first step it does.
+
+Warp:
+
+| Task | Contact steps | Step 1 | Step 10 | Step 50 | Step 100 | Step 200 | Growth | Past 1e-3 |
+| AdroitHandDoor-v2 | 0.53 | 4.2e-08 (1.0e-07) | 4.2e-07 (1.1e-06) | 2.4e-06 (5.7e-04) | 1.2e-05 (8.0e-04) | 1.4e-05 (1.6e-01) | 0.972 (387) | 3 of 10, median step 58 |
+| AdroitHandHammer-v2 | 0.99 | 1.7e-08 (2.8e-08) | 2.5e-06 (2.5e-06) | 2.5e-06 (2.5e-06) | 2.5e-06 (5.0e-05) | 2.5e-06 (5.0e-05) | none | 0 of 10, median step - |
+| AdroitHandPen-v2 | 0.92 | 1.6e-08 (2.7e-08) | 2.4e-05 (2.3e-04) | 3.4e-04 (2.5e-01) | 1.3e-02 (1.0e+00) | 3.2e-02 (3.1e+00) | 1.057 (73) | 9 of 10, median step 65 |
+| AdroitHandRelocate-v2 | 0.97 | 5.8e-08 (1.2e-07) | 6.3e-07 (1.0e-06) | 1.1e-06 (2.1e-04) | 8.6e-06 (3.6e-04) | 1.0e-05 (9.0e-04) | 1.021 (44) | 0 of 10, median step - |
+
+C from a start moved by 1e-7:
+
+| Task | Contact steps | Step 1 | Step 10 | Step 50 | Step 100 | Step 200 | Growth | Past 1e-3 |
+| AdroitHandDoor-v2 | 0.52 | 2.3e-07 (3.2e-07) | 1.4e-07 (1.2e-06) | 1.5e-07 (3.9e-06) | 2.7e-07 (1.3e-05) | 6.9e-07 (4.8e-02) | 0.979 (181) | 1 of 10, median step 111 |
+| AdroitHandHammer-v2 | 0.99 | 2.3e-07 (3.2e-07) | 1.8e-07 (2.5e-07) | 1.8e-07 (2.5e-07) | 1.8e-07 (2.8e-07) | 1.8e-07 (2.8e-07) | none | 0 of 10, median step - |
+| AdroitHandPen-v2 | 0.92 | 2.4e-07 (3.2e-07) | 1.1e-06 (5.9e-06) | 1.3e-05 (8.1e-03) | 6.5e-04 (4.8e-01) | 1.6e-03 (4.9e-01) | 1.036 (71) | 6 of 10, median step 59 |
+| AdroitHandRelocate-v2 | 0.97 | 2.3e-07 (3.2e-07) | 1.7e-07 (3.7e-07) | 1.4e-07 (3.2e-06) | 2.0e-07 (7.3e-06) | 1.8e-07 (3.0e-05) | 1.022 (42) | 0 of 10, median step - |
+
+C at tolerance 1e-12:
+
+| Task | Contact steps | Step 1 | Step 10 | Step 50 | Step 100 | Step 200 | Growth | Past 1e-3 |
+| AdroitHandDoor-v2 | 0.52 | 0.0e+00 (0.0e+00) | 0.0e+00 (0.0e+00) | 0.0e+00 (2.6e-05) | 9.9e-08 (7.4e-05) | 7.4e-07 (3.9e-04) | 0.984 (172) | 0 of 10, median step - |
+| AdroitHandHammer-v2 | 0.99 | 0.0e+00 (0.0e+00) | 0.0e+00 (0.0e+00) | 0.0e+00 (0.0e+00) | 0.0e+00 (0.0e+00) | 0.0e+00 (0.0e+00) | none | 0 of 10, median step - |
+| AdroitHandPen-v2 | 0.92 | 0.0e+00 (0.0e+00) | 2.4e-06 (5.2e-05) | 4.2e-04 (4.0e-03) | 1.8e-03 (1.6e-01) | 9.7e-03 (2.3e-01) | 1.053 (77) | 10 of 10, median step 66 |
+| AdroitHandRelocate-v2 | 0.97 | 1.0e-08 (2.1e-08) | 8.8e-08 (1.8e-07) | 8.9e-08 (1.8e-07) | 8.9e-08 (1.8e-07) | 8.9e-08 (1.8e-07) | none | 0 of 10, median step - |

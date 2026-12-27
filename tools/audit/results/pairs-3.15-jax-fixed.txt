@@ -1,0 +1,20 @@
+== AdroitHandDoor-v2 (jax, MuJoCo 3.15.0, 200 poses; cylinder-box stand-in; C-rule capsules)
+  BOX-BOX            C   336  missing    1  extra   68  max |dist| 4.5e-02  |pos| 4.5e-02  |normal| 4.3e-03
+  CAPSULE-BOX        C   390  missing   10  extra  198  max |dist| 3.2e-02  |pos| 4.1e-02  |normal| 1.4e+00
+  CAPSULE-CAPSULE    C   346  missing    0  extra    0  max |dist| 1.2e-16  |pos| 2.2e-16  |normal| 8.0e-14
+  CAPSULE-CYLINDER   C   309  missing   91  extra   78  max |dist| 1.3e-02  |pos| 3.0e-02  |normal| 1.2e+00
+  CYLINDER-BOX       C    48  missing   48  extra    0  max |dist| 0.0e+00  |pos| 0.0e+00  |normal| 0.0e+00
+== AdroitHandHammer-v2 (jax, MuJoCo 3.15.0, 200 poses; cylinder-box stand-in; C-rule capsules)
+  CAPSULE-BOX        C   147  missing   97  extra   16  max |dist| 1.0e-02  |pos| 1.8e-02  |normal| 7.3e-02
+  CAPSULE-CAPSULE    C   398  missing    0  extra    0  max |dist| 1.0e-16  |pos| 1.9e-16  |normal| 6.0e-14
+  CYLINDER-BOX       C   188  missing  188  extra    0  max |dist| 0.0e+00  |pos| 0.0e+00  |normal| 0.0e+00
+== AdroitHandPen-v2 (jax, MuJoCo 3.15.0, 200 poses; cylinder-box stand-in; C-rule capsules)
+  CAPSULE-CAPSULE    C   291  missing    0  extra    0  max |dist| 7.0e-17  |pos| 1.7e-16  |normal| 4.5e-14
+  CAPSULE-CYLINDER   C   364  missing   38  extra  221  max |dist| 6.8e-03  |pos| 1.3e-02  |normal| 1.3e+00
+  CYLINDER-BOX       C   262  missing  262  extra    0  max |dist| 0.0e+00  |pos| 0.0e+00  |normal| 0.0e+00
+== AdroitHandRelocate-v2 (jax, MuJoCo 3.15.0, 200 poses; cylinder-box stand-in; C-rule capsules)
+  BOX-BOX            C    53  missing    0  extra    7  max |dist| 2.1e-02  |pos| 2.7e-02  |normal| 1.1e-16
+  CAPSULE-BOX        C    88  missing    4  extra   38  max |dist| 3.9e-02  |pos| 1.8e-02  |normal| 1.0e+00
+  CAPSULE-CAPSULE    C   262  missing    0  extra    0  max |dist| 1.2e-16  |pos| 2.2e-16  |normal| 4.5e-14
+  SPHERE-BOX         C   196  missing  190  extra    0  max |dist| 1.0e-09  |pos| 7.5e-06  |normal| 2.2e-04
+  SPHERE-CAPSULE     C     5  missing    0  extra    0  max |dist| 5.6e-17  |pos| 4.3e-17  |normal| 1.8e-15

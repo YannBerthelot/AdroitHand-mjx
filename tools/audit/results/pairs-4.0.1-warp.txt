@@ -1,0 +1,20 @@
+== AdroitHandDoor-v2 (warp, MuJoCo 4.0.1, 200 poses)
+  BOX-BOX            C   336  missing  213  extra    0  max |dist| 5.6e-02  |pos| 8.5e-02  |normal| 4.3e-03
+  CAPSULE-BOX        C   394  missing    0  extra    0  max |dist| 2.3e-07  |pos| 2.8e-07  |normal| 5.7e-06
+  CAPSULE-CAPSULE    C   344  missing   27  extra    0  max |dist| 1.5e-07  |pos| 2.4e-07  |normal| 2.6e-05
+  CAPSULE-CYLINDER   C   158  missing    0  extra    0  max |dist| 1.7e-06  |pos| 1.4e-04  |normal| 1.3e-02
+  CYLINDER-BOX       C    20  missing    0  extra    2  max |dist| 6.3e-03  |pos| 9.0e-03  |normal| 6.8e-01
+== AdroitHandHammer-v2 (warp, MuJoCo 4.0.1, 200 poses)
+  CAPSULE-BOX        C   147  missing    0  extra    0  max |dist| 1.2e-07  |pos| 1.1e-07  |normal| 4.2e-06
+  CAPSULE-CAPSULE    C   398  missing   37  extra    0  max |dist| 1.0e-07  |pos| 2.3e-07  |normal| 5.4e-05
+  CYLINDER-BOX       C   188  missing    0  extra    0  max |dist| 3.1e-06  |pos| 3.5e-04  |normal| 0.0e+00
+== AdroitHandPen-v2 (warp, MuJoCo 4.0.1, 200 poses)
+  CAPSULE-CAPSULE    C   291  missing   30  extra    0  max |dist| 5.0e-08  |pos| 2.1e-07  |normal| 1.3e-04
+  CAPSULE-CYLINDER   C   281  missing    0  extra    0  max |dist| 7.9e-07  |pos| 6.2e-05  |normal| 2.7e-02
+  CYLINDER-BOX       C   230  missing    0  extra    7  max |dist| 1.4e-03  |pos| 2.6e-02  |normal| 1.1e+00
+== AdroitHandRelocate-v2 (warp, MuJoCo 4.0.1, 200 poses)
+  BOX-BOX            C    53  missing   35  extra    0  max |dist| 3.6e-02  |pos| 5.9e-02  |normal| 1.8e-06
+  CAPSULE-BOX        C    88  missing    0  extra    0  max |dist| 8.9e-08  |pos| 1.3e-07  |normal| 6.0e-07
+  CAPSULE-CAPSULE    C   262  missing   22  extra    0  max |dist| 1.0e-07  |pos| 2.6e-07  |normal| 2.1e-05
+  SPHERE-BOX         C   196  missing    0  extra    0  max |dist| 5.1e-08  |pos| 3.0e-08  |normal| 8.8e-07
+  SPHERE-CAPSULE     C     5  missing    0  extra    0  max |dist| 8.4e-08  |pos| 8.6e-08  |normal| 3.7e-06
