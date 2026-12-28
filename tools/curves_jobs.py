@@ -106,7 +106,15 @@ def job(side: str, task: str, seeds: list[int], size: dict, args) -> str:
         **({"session": args.session} if args.session else {}),
         "cmd": ["bash", "-c", command],
         "cwd": args.runs,
-        "env": ENV[side],
+        # On a shared GPU labd runs the job as another user, for whom git
+        # refuses a clone it does not own ("dubious ownership"): the guard
+        # and curves.py's own checks call git.
+        "env": {
+            **ENV[side],
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "safe.directory",
+            "GIT_CONFIG_VALUE_0": repo,
+        },
         "gpu": "none" if side == "gymnasium-robotics" else "any",
         "ram_gb": math.ceil(2 * size["rss_gb"] * len(seeds) * args.margin) / 2,
         "cpus": CPUS[side],
