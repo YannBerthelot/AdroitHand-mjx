@@ -19,8 +19,11 @@ million steps, it underrates a short smoke run by up to a third (30,000
 steps, 10,000 of them before learning_starts), which --hours-margin covers.
 A packed run's memory and time are taken per seed and scaled to the job's
 seeds, which errs high. --after-ok holds the adroithand-mjx jobs until the
-named jobs have succeeded. labd never reuses a job id, even a cancelled
-one: a new submission takes a new --tag.
+named jobs have succeeded. --lanes N keeps at most N Gymnasium-Robotics
+jobs running: each job waits for the end of the one N before it
+(after_any), as labd has no cap of its own (the owner's limit, 12-29: 20).
+labd never reuses a job id, even a cancelled one: a new submission takes a
+new --tag.
 
     python tools/curves_jobs.py --pilot smoke/*.jsonl --repo CLONE \\
         --commit 1b6e0cb... --runs RUNS --out jobs/ --tag a --seeds 5
@@ -81,11 +84,21 @@ def toml(value) -> str:
     return json.dumps(value)
 
 
-def job(side: str, task: str, seeds: list[int], size: dict, args) -> str:
+def job_name(seeds: list[int]) -> str:
+    return f"s{seeds[0]:02d}" + (f"-{seeds[-1]:02d}" if len(seeds) > 1 else "")
+
+
+def job_id(side: str, task: str, seeds: list[int], args) -> str:
+    return f"adroit-curves-{args.tag}-{side}-{task}-{job_name(seeds)}"
+
+
+def job(
+    side: str, task: str, seeds: list[int], size: dict, args, after: str = ""
+) -> str:
     """One job training seeds together: a file of records for each seed, one
     log and one set of chunks and checkpoint for the job."""
     first, last, repo = seeds[0], seeds[-1], args.repo
-    name = f"s{first:02d}" + (f"-{last:02d}" if len(seeds) > 1 else "")
+    name = job_name(seeds)
     log = f"{args.runs}/{side}-{task}-{name}.log"
     run = (
         f"{repo}/.venv/bin/python {repo}/tools/curves.py --side {side}"
@@ -100,7 +113,7 @@ def job(side: str, task: str, seeds: list[int], size: dict, args) -> str:
     command = f'{guard}; {run} >> {log} 2>&1; s=$?; echo "exit $s" >> {log}; exit $s'
     hours = size["rate"] * len(seeds) * args.steps / 3600
     fields = {
-        "id": f"adroit-curves-{args.tag}-{side}-{task}-{name}",
+        "id": job_id(side, task, seeds, args),
         "project": "adroithand-mjx",
         "kind": "learning",
         **({"session": args.session} if args.session else {}),
@@ -123,6 +136,8 @@ def job(side: str, task: str, seeds: list[int], size: dict, args) -> str:
         "resume_exit": [3],
         "checkpoint": True,
     }
+    if after:
+        fields["after_any"] = [after]
     if side == "adroithand-mjx":
         # XLA's peak, plus the CUDA context and Warp's own buffers.
         device = size["device_gb"] * len(seeds)
@@ -152,6 +167,11 @@ def main() -> None:
     parser.add_argument("--margin", type=float, default=1.5, help="on memory")
     parser.add_argument("--hours-margin", type=float, default=2.0)
     parser.add_argument("--after-ok", nargs="+", help="labd job ids")
+    parser.add_argument(
+        "--lanes", type=int, default=20,
+        help="Gymnasium-Robotics jobs at most at once: each waits for the one"
+        " --lanes before it (after_any); 0 for no limit (owner 12-29: 20)",
+    )  # fmt: skip
     args = parser.parse_args()
     if Path(args.runs).is_relative_to(args.repo):
         raise SystemExit("--runs inside the clone would leave it changed")
@@ -161,7 +181,13 @@ def main() -> None:
     for side in SIDES:
         k = args.seeds_per_job if side == "adroithand-mjx" else 1
         groups = [seeds[i : i + k] for i in range(0, len(seeds), k)]
-        jobs = [job(side, t, g, sizes[side], args) for t in args.tasks for g in groups]
+        work = [(t, g) for t in args.tasks for g in groups]
+        lanes = args.lanes if side == "gymnasium-robotics" else 0
+        jobs = []
+        for k, (task, group) in enumerate(work):
+            before = work[k - lanes] if lanes and k >= lanes else None
+            after = job_id(side, before[0], before[1], args) if before else ""
+            jobs.append(job(side, task, group, sizes[side], args, after))
         hours = len(args.tasks) * len(seeds) * sizes[side]["rate"] * args.steps / 3600
         header = (
             f"# tools/curves_jobs.py: {side}, {len(jobs)} jobs of {k} seeds,"
