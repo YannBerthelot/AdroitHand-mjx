@@ -1,25 +1,27 @@
 """What training costs, in hours and cores: Ajax's SAC on Gymnasium-Robotics' Adroit and on adroithand-mjx.
 
 Trains the learning curves' agent (tools/curves.py: Ajax's SAC at its
-defaults, one environment a seed) on one task and one side, in two calls
-with no evaluation (logging_config=None), so a call's time is training's
-alone. The first call runs --warmup steps: compilation, SAC's
-learning_starts random steps and the first updates. The second, timed,
-call runs --timed further steps from the first's state, as a resumed run
-does; its time includes the call's own setup (1.5 to 5 s against a
-compiled program).
+defaults, one environment a seed) on one task and one side, with no
+evaluation (logging_config=None), so a call's time is training's alone. The
+first call runs --warmup steps: compilation, SAC's learning_starts random
+steps and the first updates. Two timed calls follow from the first's state,
+as a resumed run goes on, of the two --timed lengths. A call costs a fixed
+time besides its steps (its own setup against the compiled program, tens of
+seconds on MuJoCo Warp in the smokes), so the difference of the two calls
+gives the time a step costs, and the rest of the shorter call the time a
+call costs.
 
-One JSON line a run: each call's wall seconds, the hours the process takes
-to train every one of its seeds 100,000 steps (from the timed call), and
-what the timed call occupied:
-cores_used, the CPU seconds of the process (all its threads) over its wall
-seconds, and the device. Hours x cores_used, plus GPU hours, compare the
-sides like for like. Several adroithand-mjx seeds share one process and one
-GPU program (--seed 0 1 ... 49); Gymnasium-Robotics steps in Python, one
-seed a process, the agent on the CPU (JAX_PLATFORMS=cpu).
+One JSON line a run: each call's steps and wall seconds; step_s and call_s;
+the hours the process takes to train every one of its seeds 100,000 steps,
+from step_s alone (a chunked run adds call_s for each of its calls); and
+cores_used over the two timed calls' difference, the CPU seconds of the
+process (all its threads) over its wall seconds. Hours x cores_used, plus
+GPU hours, compare the sides like for like. Several adroithand-mjx seeds
+share one process and one GPU program (--seed 0 1 ... 49); Gymnasium-Robotics
+steps in Python, one seed a process, the agent on the CPU (JAX_PLATFORMS=cpu).
 
-The replay holds --horizon steps (default: the run's), and memory grows
-with it: the line records the process's peak host and device memory, so a
+The replay holds --horizon steps (default: the run's), and memory grows with the
+replay: the line records the process's peak host and device memory, so a
 run sized for the timed steps says what packing seeds costs in time, and
 the learning curves' records say what a 1,000,000-step replay costs in RAM.
 
@@ -60,12 +62,15 @@ def main() -> None:
     parser.add_argument("--task", required=True)
     parser.add_argument("--seed", type=int, nargs="+", required=True)
     parser.add_argument("--warmup", type=int, default=15_000)
-    parser.add_argument("--timed", type=int, default=10_000)
+    parser.add_argument("--timed", type=int, nargs=2, default=[2_000, 12_000])
     parser.add_argument("--horizon", type=int, help="replay size (default: the run's)")
     parser.add_argument("--out", default="train-cost.jsonl")
     args = parser.parse_args()
+    short, long = sorted(args.timed)
     if args.side == "gymnasium-robotics" and len(args.seed) > 1:
         raise SystemExit("Gymnasium-Robotics trains one seed a process")
+    if short == long:
+        raise SystemExit("--timed takes two different lengths")
     code = committed()
     import ajax
 
@@ -78,24 +83,28 @@ def main() -> None:
         raise SystemExit(
             f"--warmup must pass learning_starts ({agent.learning_starts})"
         )
-    horizon = args.horizon or args.warmup + args.timed
+    horizon = args.horizon or args.warmup + short + long
     state, _, warm_s, _ = timed_train(agent, args.seed, args.warmup, None, horizon)
-    state, reached, wall, cpu = timed_train(
-        agent, args.seed, args.timed, state, horizon
+    state, _, short_s, short_cpu = timed_train(agent, args.seed, short, state, horizon)
+    state, reached, long_s, long_cpu = timed_train(
+        agent, args.seed, long, state, horizon
     )
-    if reached != args.warmup + args.timed:
-        raise SystemExit(f"the timed call ended at step {reached}")
+    if reached != args.warmup + short + long:
+        raise SystemExit(f"the timed calls ended at step {reached}")
+    step_s = (long_s - short_s) / (long - short)
     row = {
         "side": args.side,
         "task": args.task,
         "seeds": len(args.seed),
         "warmup": args.warmup,
-        "timed": args.timed,
+        "timed": [short, long],
         "horizon": horizon,
         "warmup_s": round(warm_s, 1),
-        "timed_s": round(wall, 1),
-        "hours_per_100k": wall / args.timed * 100_000 / 3600,
-        **cpu_use(cpu, wall),
+        "timed_s": [round(short_s, 1), round(long_s, 1)],
+        "step_s": step_s,
+        "call_s": round(short_s - short * step_s, 1),
+        "hours_per_100k": step_s * 100_000 / 3600,
+        **cpu_use(long_cpu - short_cpu, long_s - short_s),
         **peak_memory(),
         "tool_commit": code,
         **provenance(),
@@ -104,7 +113,8 @@ def main() -> None:
         out.write(json.dumps(row) + "\n")
     print(
         f"{args.side} {args.task} {len(args.seed)} seeds: {row['hours_per_100k']:.3f} h"
-        f" per 100k steps on {row['cores_used']} cores (warm-up {warm_s:.0f} s,"
+        f" per 100k steps on {row['cores_used']} cores, {row['call_s']} s a call"
+        f" (warm-up {warm_s:.0f} s,"
         f" peak RAM {row['rss_gb']} GB)",
         flush=True,
     )
