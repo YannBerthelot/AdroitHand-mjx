@@ -97,7 +97,7 @@ def job(
 ) -> str:
     """One job training seeds together: a file of records for each seed, one
     log and one set of chunks and checkpoint for the job."""
-    first, last, repo = seeds[0], seeds[-1], args.repo
+    repo = args.repo
     name = job_name(seeds)
     log = f"{args.runs}/{side}-{task}-{name}.log"
     run = (
