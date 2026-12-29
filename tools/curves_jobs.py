@@ -141,6 +141,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--tasks", nargs="+", default=DENSE)
     parser.add_argument("--seeds", type=int, default=5, help="per task and side")
+    parser.add_argument("--first-seed", type=int, default=0)
     parser.add_argument(
         "--seeds-per-job", type=int, default=5,
         help="adroithand-mjx seeds trained together in one GPU process",
@@ -154,7 +155,8 @@ def main() -> None:
     args = parser.parse_args()
     if Path(args.runs).is_relative_to(args.repo):
         raise SystemExit("--runs inside the clone would leave it changed")
-    sizes, seeds = pilot_sizes(args.pilot), list(range(args.seeds))
+    sizes = pilot_sizes(args.pilot)
+    seeds = list(range(args.first_seed, args.first_seed + args.seeds))
     args.out.mkdir(parents=True, exist_ok=True)
     for side in SIDES:
         k = args.seeds_per_job if side == "adroithand-mjx" else 1
