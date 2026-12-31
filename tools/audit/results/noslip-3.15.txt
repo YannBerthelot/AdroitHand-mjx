@@ -1,0 +1,11 @@
+# noslip_gap.py 100, MuJoCo 3.15.0, Gymnasium-Robotics 1.4.3, float64, Mac CPU, 2026-12-27
+# max / median of max|qvel| after one mj_step, over 100 states reached under random actions
+AdroitHandDoor-v2      C noslip vs C none: max 6.562e+00 median 3.216e-02 (54 of 100 states touching); MJX: cylinder-box collisions not implemented
+AdroitHandHammer-v2    C noslip vs C none: max 4.380e-03 median 3.113e-05 (99 touching); MJX: cylinder-box collisions not implemented
+AdroitHandPen-v2       C noslip vs C none: max 1.158e-02 median 7.133e-05 (92 touching); MJX: cylinder-box collisions not implemented
+AdroitHandRelocate-v2  C noslip vs C none: max 2.777e-03 median 7.317e-07 (95 touching)
+                       MJX vs C noslip: max 7.648e+00 median 1.950e-02; MJX vs C none: max 7.648e+00 median 1.950e-02
+# diag_relocate.py (MJX with and without gymnasium-mjx's C-rule capsule colliders, same states)
+plain/fixed, with contacts (96 states): max 7.648e+00 median 1.950e-02
+plain/fixed, no contacts (4 states):    max 6.195e-14 median 3.966e-14
+worst state: qacc_smooth 2.9e-10, qfrc_constraint 1.08e+01 of 1.25e+01; C contact C_lfdistal on the table box at dist +3.8e-4 (inside the 1e-3 margin) absent in MJX

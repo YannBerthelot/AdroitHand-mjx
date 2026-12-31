@@ -1,0 +1,1749 @@
+[
+ {
+  "id": "AdroitHandDoor-v2",
+  "max_episode_steps": 200,
+  "frame_skip": 5,
+  "opt": {
+   "timestep": 0.002,
+   "solver": "mjSOL_NEWTON",
+   "cone": "mjCONE_PYRAMIDAL",
+   "integrator": "mjINT_EULER",
+   "jacobian": "mjJAC_AUTO",
+   "iterations": 20,
+   "ls_iterations": 50,
+   "noslip_iterations": 20,
+   "tolerance": 1e-08,
+   "noslip_tolerance": 1e-06,
+   "disableflags": 0,
+   "enableflags": 0,
+   "impratio": 1.0
+  },
+  "sizes": {
+   "nq": 30,
+   "nv": 30,
+   "nu": 28,
+   "nbody": 31,
+   "njnt": 30,
+   "ngeom": 60,
+   "nsite": 29,
+   "nmesh": 11,
+   "ntendon": 44,
+   "neq": 0,
+   "nsensor": 65,
+   "npair": 19,
+   "nexclude": 0,
+   "nmocap": 1
+  },
+  "joints": {
+   "mjJNT_SLIDE": 1,
+   "mjJNT_HINGE": 29
+  },
+  "joints_limited": 30,
+  "dof_frictionloss>0": 30,
+  "dof_armature>0": 30,
+  "dof_damping>0": 30,
+  "tendons": {
+   "wrap_types": {
+    "mjWRAP_JOINT": 56
+   },
+   "limited": 44,
+   "names": [
+    "T_WRJ1r",
+    "T_WRJ1l",
+    "T_WRJ0u",
+    "T_WRJ0d",
+    "T_FFJ3r",
+    "T_FFJ3l",
+    "T_FFJ2u",
+    "T_FFJ2d",
+    "T_FFJ1c",
+    "T_FFJ1u",
+    "T_FFJ1d",
+    "T_MFJ3r",
+    "T_MFJ3l",
+    "T_MFJ2u",
+    "T_MFJ2d",
+    "T_MFJ1c",
+    "T_MFJ1u",
+    "T_MFJ1d",
+    "T_RFJ3r",
+    "T_RFJ3l",
+    "T_RFJ2u",
+    "T_RFJ2d",
+    "T_RFJ1c",
+    "T_RFJ1u",
+    "T_RFJ1d",
+    "T_LFJ4u",
+    "T_LFJ4d",
+    "T_LFJ3r",
+    "T_LFJ3l",
+    "T_LFJ2u",
+    "T_LFJ2d",
+    "T_LFJ1c",
+    "T_LFJ1u",
+    "T_LFJ1d",
+    "T_THJ4a",
+    "T_THJ4c",
+    "T_THJ3u",
+    "T_THJ3d",
+    "T_THJ2u",
+    "T_THJ2d",
+    "T_THJ1r",
+    "T_THJ1l",
+    "T_THJ0r",
+    "T_THJ0l"
+   ]
+  },
+  "equality": {},
+  "actuators": {
+   "trn": {
+    "mjTRN_JOINT": 28
+   },
+   "dyn": {
+    "mjDYN_NONE": 28
+   },
+   "gain": {
+    "mjGAIN_FIXED": 28
+   },
+   "bias": {
+    "mjBIAS_AFFINE": 28
+   },
+   "ctrllimited": 28,
+   "forcelimited": 0,
+   "gainprm0": [
+    1.0,
+    10.0,
+    500.0
+   ],
+   "biasprm1": [
+    -200.0,
+    -10.0,
+    -1.0
+   ]
+  },
+  "sensors": [
+   [
+    "Saf_A_WRJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_WRJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "ST_Tch_fftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thtip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_palm",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "Sjp_WRJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_WRJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ0",
+    "mjSENS_JOINTPOS"
+   ]
+  ],
+  "collidable_geoms": {
+   "mjGEOM_PLANE": 1,
+   "mjGEOM_BOX": 7,
+   "mjGEOM_CAPSULE": 19,
+   "mjGEOM_CYLINDER": 5
+  },
+  "condim": {
+   "3": 27,
+   "4": 5
+  },
+  "geom_margin>0": 32,
+  "geom_gap>0": 0,
+  "geom_priority!=0": 0,
+  "geom_solmix!=1": 0,
+  "collidable_meshes": {},
+  "mjx_candidate_pairs": {
+   "CAPSULE-BOX": 78,
+   "CAPSULE-CAPSULE": 52,
+   "PLANE-BOX": 3,
+   "PLANE-CYLINDER": 3,
+   "PLANE-CAPSULE": 2,
+   "BOX-BOX": 16,
+   "CYLINDER-BOX": 30,
+   "CAPSULE-CYLINDER": 89,
+   "CYLINDER-CYLINDER": 6
+  },
+  "mjx_pairs_without_collider": [
+   "CYLINDER-BOX"
+  ],
+  "put_model_jax": "NotImplementedError: (mjtGeom.mjGEOM_CYLINDER, mjtGeom.mjGEOM_BOX) collisions not implemented.",
+  "put_model_warp": "NotImplementedError: noslip solver not implemented.",
+  "random_touching_types": {
+   "CAPSULE-CAPSULE": 720,
+   "CAPSULE-BOX": 178,
+   "CAPSULE-CYLINDER": 15,
+   "BOX-BOX": 20,
+   "CYLINDER-BOX": 8
+  },
+  "random_touching_top": {
+   "C_lfmiddle / C_rfdistal": 135,
+   "C_lfdistal / C_rfdistal": 128,
+   "C_ffproximal / C_mfproximal": 116,
+   "C_mfproximal / C_rfproximal": 108,
+   "C_lfproximal / C_rfproximal": 60,
+   "C_lfmiddle / C_rfmiddle": 44,
+   "#1 / C_rfdistal": 33,
+   "#1 / C_lfdistal": 30,
+   "#1 / C_lfmiddle": 23,
+   "#1 / C_rfmiddle": 21,
+   "#1 / C_lfproximal": 21,
+   "C_lfdistal / C_rfmiddle": 15
+  },
+  "random_max_ncon": 15,
+  "random_max_nefc": 87
+ },
+ {
+  "id": "AdroitHandHammer-v2",
+  "max_episode_steps": 200,
+  "frame_skip": 5,
+  "opt": {
+   "timestep": 0.002,
+   "solver": "mjSOL_NEWTON",
+   "cone": "mjCONE_PYRAMIDAL",
+   "integrator": "mjINT_EULER",
+   "jacobian": "mjJAC_AUTO",
+   "iterations": 20,
+   "ls_iterations": 50,
+   "noslip_iterations": 20,
+   "tolerance": 1e-08,
+   "noslip_tolerance": 1e-06,
+   "disableflags": 0,
+   "enableflags": 0,
+   "impratio": 1.0
+  },
+  "sizes": {
+   "nq": 33,
+   "nv": 33,
+   "nu": 26,
+   "nbody": 31,
+   "njnt": 33,
+   "ngeom": 58,
+   "nsite": 30,
+   "nmesh": 11,
+   "ntendon": 44,
+   "neq": 0,
+   "nsensor": 66,
+   "npair": 19,
+   "nexclude": 1,
+   "nmocap": 1
+  },
+  "joints": {
+   "mjJNT_HINGE": 29,
+   "mjJNT_SLIDE": 4
+  },
+  "joints_limited": 27,
+  "dof_frictionloss>0": 33,
+  "dof_armature>0": 33,
+  "dof_damping>0": 30,
+  "tendons": {
+   "wrap_types": {
+    "mjWRAP_JOINT": 56
+   },
+   "limited": 44,
+   "names": [
+    "T_WRJ1r",
+    "T_WRJ1l",
+    "T_WRJ0u",
+    "T_WRJ0d",
+    "T_FFJ3r",
+    "T_FFJ3l",
+    "T_FFJ2u",
+    "T_FFJ2d",
+    "T_FFJ1c",
+    "T_FFJ1u",
+    "T_FFJ1d",
+    "T_MFJ3r",
+    "T_MFJ3l",
+    "T_MFJ2u",
+    "T_MFJ2d",
+    "T_MFJ1c",
+    "T_MFJ1u",
+    "T_MFJ1d",
+    "T_RFJ3r",
+    "T_RFJ3l",
+    "T_RFJ2u",
+    "T_RFJ2d",
+    "T_RFJ1c",
+    "T_RFJ1u",
+    "T_RFJ1d",
+    "T_LFJ4u",
+    "T_LFJ4d",
+    "T_LFJ3r",
+    "T_LFJ3l",
+    "T_LFJ2u",
+    "T_LFJ2d",
+    "T_LFJ1c",
+    "T_LFJ1u",
+    "T_LFJ1d",
+    "T_THJ4a",
+    "T_THJ4c",
+    "T_THJ3u",
+    "T_THJ3d",
+    "T_THJ2u",
+    "T_THJ2d",
+    "T_THJ1r",
+    "T_THJ1l",
+    "T_THJ0r",
+    "T_THJ0l"
+   ]
+  },
+  "equality": {},
+  "actuators": {
+   "trn": {
+    "mjTRN_JOINT": 26
+   },
+   "dyn": {
+    "mjDYN_NONE": 26
+   },
+   "gain": {
+    "mjGAIN_FIXED": 26
+   },
+   "bias": {
+    "mjBIAS_AFFINE": 26
+   },
+   "ctrllimited": 26,
+   "forcelimited": 0,
+   "gainprm0": [
+    1.0,
+    10.0,
+    500.0
+   ],
+   "biasprm1": [
+    -200.0,
+    -10.0,
+    -1.0
+   ]
+  },
+  "sensors": [
+   [
+    "S_nail",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "Saf_A_WRJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_WRJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "ST_Tch_fftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thtip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_palm",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "Sjp_WRJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_WRJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ0",
+    "mjSENS_JOINTPOS"
+   ]
+  ],
+  "collidable_geoms": {
+   "mjGEOM_PLANE": 1,
+   "mjGEOM_BOX": 7,
+   "mjGEOM_CAPSULE": 19,
+   "mjGEOM_CYLINDER": 3
+  },
+  "condim": {
+   "3": 22,
+   "4": 8
+  },
+  "geom_margin>0": 29,
+  "geom_gap>0": 0,
+  "geom_priority!=0": 0,
+  "geom_solmix!=1": 0,
+  "collidable_meshes": {},
+  "mjx_candidate_pairs": {
+   "CAPSULE-BOX": 80,
+   "CAPSULE-CAPSULE": 52,
+   "PLANE-BOX": 2,
+   "PLANE-CYLINDER": 3,
+   "PLANE-CAPSULE": 2,
+   "BOX-BOX": 15,
+   "CYLINDER-BOX": 19,
+   "CAPSULE-CYLINDER": 55,
+   "CYLINDER-CYLINDER": 2
+  },
+  "mjx_pairs_without_collider": [
+   "CYLINDER-BOX"
+  ],
+  "put_model_jax": "NotImplementedError: (mjtGeom.mjGEOM_CYLINDER, mjtGeom.mjGEOM_BOX) collisions not implemented.",
+  "put_model_warp": "NotImplementedError: noslip solver not implemented.",
+  "random_touching_types": {
+   "CAPSULE-CAPSULE": 738,
+   "CAPSULE-BOX": 603,
+   "CYLINDER-BOX": 1136
+  },
+  "random_touching_top": {
+   "#1 / head": 1136,
+   "#1 / handle": 603,
+   "C_lfmiddle / C_rfdistal": 295,
+   "C_lfdistal / C_rfdistal": 250,
+   "C_mfproximal / C_rfproximal": 99,
+   "C_ffproximal / C_mfproximal": 53,
+   "C_lfproximal / C_rfproximal": 16,
+   "C_lfmiddle / C_rfmiddle": 10,
+   "C_lfdistal / handle": 6,
+   "C_lfmiddle / handle": 5,
+   "C_lfdistal / C_mfdistal": 2,
+   "C_rfdistal / handle": 2
+  },
+  "random_max_ncon": 8,
+  "random_max_nefc": 78
+ },
+ {
+  "id": "AdroitHandPen-v2",
+  "max_episode_steps": 200,
+  "frame_skip": 5,
+  "opt": {
+   "timestep": 0.002,
+   "solver": "mjSOL_NEWTON",
+   "cone": "mjCONE_PYRAMIDAL",
+   "integrator": "mjINT_EULER",
+   "jacobian": "mjJAC_AUTO",
+   "iterations": 20,
+   "ls_iterations": 50,
+   "noslip_iterations": 20,
+   "tolerance": 1e-08,
+   "noslip_tolerance": 1e-06,
+   "disableflags": 0,
+   "enableflags": 0,
+   "impratio": 1.0
+  },
+  "sizes": {
+   "nq": 30,
+   "nv": 30,
+   "nu": 24,
+   "nbody": 30,
+   "njnt": 30,
+   "ngeom": 60,
+   "nsite": 32,
+   "nmesh": 11,
+   "ntendon": 44,
+   "neq": 0,
+   "nsensor": 65,
+   "npair": 19,
+   "nexclude": 0,
+   "nmocap": 1
+  },
+  "joints": {
+   "mjJNT_HINGE": 27,
+   "mjJNT_SLIDE": 3
+  },
+  "joints_limited": 24,
+  "dof_frictionloss>0": 30,
+  "dof_armature>0": 30,
+  "dof_damping>0": 24,
+  "tendons": {
+   "wrap_types": {
+    "mjWRAP_JOINT": 56
+   },
+   "limited": 44,
+   "names": [
+    "T_WRJ1r",
+    "T_WRJ1l",
+    "T_WRJ0u",
+    "T_WRJ0d",
+    "T_FFJ3r",
+    "T_FFJ3l",
+    "T_FFJ2u",
+    "T_FFJ2d",
+    "T_FFJ1c",
+    "T_FFJ1u",
+    "T_FFJ1d",
+    "T_MFJ3r",
+    "T_MFJ3l",
+    "T_MFJ2u",
+    "T_MFJ2d",
+    "T_MFJ1c",
+    "T_MFJ1u",
+    "T_MFJ1d",
+    "T_RFJ3r",
+    "T_RFJ3l",
+    "T_RFJ2u",
+    "T_RFJ2d",
+    "T_RFJ1c",
+    "T_RFJ1u",
+    "T_RFJ1d",
+    "T_LFJ4u",
+    "T_LFJ4d",
+    "T_LFJ3r",
+    "T_LFJ3l",
+    "T_LFJ2u",
+    "T_LFJ2d",
+    "T_LFJ1c",
+    "T_LFJ1u",
+    "T_LFJ1d",
+    "T_THJ4a",
+    "T_THJ4c",
+    "T_THJ3u",
+    "T_THJ3d",
+    "T_THJ2u",
+    "T_THJ2d",
+    "T_THJ1r",
+    "T_THJ1l",
+    "T_THJ0r",
+    "T_THJ0l"
+   ]
+  },
+  "equality": {},
+  "actuators": {
+   "trn": {
+    "mjTRN_JOINT": 24
+   },
+   "dyn": {
+    "mjDYN_NONE": 24
+   },
+   "gain": {
+    "mjGAIN_FIXED": 24
+   },
+   "bias": {
+    "mjBIAS_AFFINE": 24
+   },
+   "ctrllimited": 24,
+   "forcelimited": 0,
+   "gainprm0": [
+    1.0,
+    10.0
+   ],
+   "biasprm1": [
+    -10.0,
+    -1.0
+   ]
+  },
+  "sensors": [
+   [
+    "Saf_A_WRJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_WRJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "ST_Tch_fftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thtip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_palm",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "Sjp_WRJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_WRJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ0",
+    "mjSENS_JOINTPOS"
+   ]
+  ],
+  "collidable_geoms": {
+   "mjGEOM_PLANE": 1,
+   "mjGEOM_BOX": 6,
+   "mjGEOM_CAPSULE": 17,
+   "mjGEOM_CYLINDER": 2
+  },
+  "condim": {
+   "3": 19,
+   "4": 7
+  },
+  "geom_margin>0": 26,
+  "geom_gap>0": 0,
+  "geom_priority!=0": 0,
+  "geom_solmix!=1": 0,
+  "collidable_meshes": {},
+  "mjx_candidate_pairs": {
+   "CAPSULE-BOX": 48,
+   "CAPSULE-CAPSULE": 18,
+   "PLANE-BOX": 2,
+   "PLANE-CYLINDER": 1,
+   "BOX-BOX": 10,
+   "CYLINDER-BOX": 11,
+   "CAPSULE-CYLINDER": 33,
+   "CYLINDER-CYLINDER": 1
+  },
+  "mjx_pairs_without_collider": [
+   "CYLINDER-BOX"
+  ],
+  "put_model_jax": "NotImplementedError: (mjtGeom.mjGEOM_CYLINDER, mjtGeom.mjGEOM_BOX) collisions not implemented.",
+  "put_model_warp": "NotImplementedError: noslip solver not implemented.",
+  "random_touching_types": {
+   "CAPSULE-CYLINDER": 72,
+   "CYLINDER-BOX": 869,
+   "CAPSULE-CAPSULE": 646
+  },
+  "random_touching_top": {
+   "#1 / pen": 792,
+   "C_lfmiddle / C_rfdistal": 246,
+   "C_lfdistal / C_rfdistal": 226,
+   "C_ffproximal / C_mfproximal": 75,
+   "C_mfproximal / C_rfproximal": 69,
+   "C_lfmetacarpal / pen": 62,
+   "C_thproximal / pen": 34,
+   "C_thmiddle / pen": 32,
+   "C_lfproximal / C_rfproximal": 19,
+   "C_palm0 / pen": 14,
+   "C_lfmiddle / C_rfmiddle": 11,
+   "C_lfdistal / pen": 4
+  },
+  "random_max_ncon": 8,
+  "random_max_nefc": 70
+ },
+ {
+  "id": "AdroitHandRelocate-v2",
+  "max_episode_steps": 200,
+  "frame_skip": 5,
+  "opt": {
+   "timestep": 0.002,
+   "solver": "mjSOL_NEWTON",
+   "cone": "mjCONE_PYRAMIDAL",
+   "integrator": "mjINT_EULER",
+   "jacobian": "mjJAC_AUTO",
+   "iterations": 20,
+   "ls_iterations": 50,
+   "noslip_iterations": 20,
+   "tolerance": 1e-08,
+   "noslip_tolerance": 1e-06,
+   "disableflags": 0,
+   "enableflags": 0,
+   "impratio": 1.0
+  },
+  "sizes": {
+   "nq": 36,
+   "nv": 36,
+   "nu": 30,
+   "nbody": 29,
+   "njnt": 36,
+   "ngeom": 53,
+   "nsite": 28,
+   "nmesh": 11,
+   "ntendon": 44,
+   "neq": 0,
+   "nsensor": 65,
+   "npair": 19,
+   "nexclude": 0,
+   "nmocap": 1
+  },
+  "joints": {
+   "mjJNT_SLIDE": 6,
+   "mjJNT_HINGE": 30
+  },
+  "joints_limited": 30,
+  "dof_frictionloss>0": 36,
+  "dof_armature>0": 36,
+  "dof_damping>0": 30,
+  "tendons": {
+   "wrap_types": {
+    "mjWRAP_JOINT": 56
+   },
+   "limited": 44,
+   "names": [
+    "T_WRJ1r",
+    "T_WRJ1l",
+    "T_WRJ0u",
+    "T_WRJ0d",
+    "T_FFJ3r",
+    "T_FFJ3l",
+    "T_FFJ2u",
+    "T_FFJ2d",
+    "T_FFJ1c",
+    "T_FFJ1u",
+    "T_FFJ1d",
+    "T_MFJ3r",
+    "T_MFJ3l",
+    "T_MFJ2u",
+    "T_MFJ2d",
+    "T_MFJ1c",
+    "T_MFJ1u",
+    "T_MFJ1d",
+    "T_RFJ3r",
+    "T_RFJ3l",
+    "T_RFJ2u",
+    "T_RFJ2d",
+    "T_RFJ1c",
+    "T_RFJ1u",
+    "T_RFJ1d",
+    "T_LFJ4u",
+    "T_LFJ4d",
+    "T_LFJ3r",
+    "T_LFJ3l",
+    "T_LFJ2u",
+    "T_LFJ2d",
+    "T_LFJ1c",
+    "T_LFJ1u",
+    "T_LFJ1d",
+    "T_THJ4a",
+    "T_THJ4c",
+    "T_THJ3u",
+    "T_THJ3d",
+    "T_THJ2u",
+    "T_THJ2d",
+    "T_THJ1r",
+    "T_THJ1l",
+    "T_THJ0r",
+    "T_THJ0l"
+   ]
+  },
+  "equality": {},
+  "actuators": {
+   "trn": {
+    "mjTRN_JOINT": 30
+   },
+   "dyn": {
+    "mjDYN_NONE": 30
+   },
+   "gain": {
+    "mjGAIN_FIXED": 30
+   },
+   "bias": {
+    "mjBIAS_AFFINE": 30
+   },
+   "ctrllimited": 30,
+   "forcelimited": 0,
+   "gainprm0": [
+    1.0,
+    10.0,
+    500.0
+   ],
+   "biasprm1": [
+    -200.0,
+    -10.0,
+    -1.0
+   ]
+  },
+  "sensors": [
+   [
+    "Saf_A_WRJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_WRJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_FFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_MFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_RFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_LFJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ4",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ3",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ2",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ1",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "Saf_A_THJ0",
+    "mjSENS_ACTUATORFRC"
+   ],
+   [
+    "ST_Tch_fftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lftip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thtip",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmiddle",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thproximal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_ffmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_mfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_rfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_lfmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_thmetacarpal",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "ST_Tch_palm",
+    "mjSENS_TOUCH"
+   ],
+   [
+    "Sjp_WRJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_WRJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_FFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_MFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_RFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_LFJ0",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ4",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ3",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ2",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ1",
+    "mjSENS_JOINTPOS"
+   ],
+   [
+    "Sjp_THJ0",
+    "mjSENS_JOINTPOS"
+   ]
+  ],
+  "collidable_geoms": {
+   "mjGEOM_PLANE": 1,
+   "mjGEOM_BOX": 6,
+   "mjGEOM_CAPSULE": 17,
+   "mjGEOM_SPHERE": 1
+  },
+  "condim": {
+   "3": 19,
+   "4": 6
+  },
+  "geom_margin>0": 25,
+  "geom_gap>0": 0,
+  "geom_priority!=0": 0,
+  "geom_solmix!=1": 0,
+  "collidable_meshes": {},
+  "mjx_candidate_pairs": {
+   "CAPSULE-BOX": 49,
+   "CAPSULE-CAPSULE": 18,
+   "PLANE-BOX": 2,
+   "PLANE-SPHERE": 1,
+   "BOX-BOX": 10,
+   "SPHERE-BOX": 6,
+   "SPHERE-CAPSULE": 17
+  },
+  "mjx_pairs_without_collider": [],
+  "put_model_jax": "ok",
+  "put_model_warp": "NotImplementedError: noslip solver not implemented.",
+  "random_touching_types": {
+   "SPHERE-BOX": 594,
+   "CAPSULE-CAPSULE": 485,
+   "CAPSULE-BOX": 67
+  },
+  "random_touching_top": {
+   "#1 / sphere": 594,
+   "C_lfmiddle / C_rfdistal": 151,
+   "C_lfdistal / C_rfdistal": 138,
+   "C_mfproximal / C_rfproximal": 89,
+   "C_ffproximal / C_mfproximal": 68,
+   "C_lfproximal / C_rfproximal": 13,
+   "#1 / C_ffdistal": 12,
+   "#1 / C_lfdistal": 12,
+   "C_lfmiddle / C_rfmiddle": 11,
+   "#1 / C_thdistal": 10,
+   "#1 / C_rfdistal": 9,
+   "#1 / C_lfmiddle": 9
+  },
+  "random_max_ncon": 11,
+  "random_max_nefc": 97
+ }
+]

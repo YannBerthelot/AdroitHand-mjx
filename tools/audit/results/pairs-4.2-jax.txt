@@ -1,0 +1,20 @@
+== AdroitHandDoor-v2 (jax, MuJoCo 4.2.0, 200 poses; cylinder-box stand-in)
+  BOX-BOX            C   337  missing    1  extra   71  max |dist| 4.5e-02  |pos| 4.5e-02  |normal| 4.3e-03
+  CAPSULE-BOX        C   593  missing   13  extra    0  max |dist| 1.8e-02  |pos| 3.3e-02  |normal| 1.0e+00
+  CAPSULE-CAPSULE    C   325  missing    0  extra    0  max |dist| 6.5e-07  |pos| 3.5e-05  |normal| 3.6e-02
+  CAPSULE-CYLINDER   C   150  missing    2  extra  140  max |dist| 1.3e-02  |pos| 2.8e-02  |normal| 1.2e+00
+  CYLINDER-BOX       C    19  missing   19  extra    0  max |dist| 0.0e+00  |pos| 0.0e+00  |normal| 0.0e+00
+== AdroitHandHammer-v2 (jax, MuJoCo 4.2.0, 200 poses; cylinder-box stand-in)
+  CAPSULE-BOX        C   163  missing   97  extra    0  max |dist| 4.9e-05  |pos| 2.4e-04  |normal| 7.3e-02
+  CAPSULE-CAPSULE    C   398  missing    0  extra    0  max |dist| 6.8e-07  |pos| 6.9e-05  |normal| 7.0e-02
+  CYLINDER-BOX       C   188  missing  188  extra    0  max |dist| 0.0e+00  |pos| 0.0e+00  |normal| 0.0e+00
+== AdroitHandPen-v2 (jax, MuJoCo 4.2.0, 200 poses; cylinder-box stand-in)
+  CAPSULE-CAPSULE    C   291  missing    0  extra    0  max |dist| 6.3e-07  |pos| 1.9e-05  |normal| 7.4e-02
+  CAPSULE-CYLINDER   C   280  missing    2  extra  269  max |dist| 5.8e-03  |pos| 1.2e-02  |normal| 1.3e+00
+  CYLINDER-BOX       C   227  missing  227  extra    0  max |dist| 0.0e+00  |pos| 0.0e+00  |normal| 0.0e+00
+== AdroitHandRelocate-v2 (jax, MuJoCo 4.2.0, 200 poses; cylinder-box stand-in)
+  BOX-BOX            C    53  missing    0  extra    7  max |dist| 2.1e-02  |pos| 2.7e-02  |normal| 1.1e-16
+  CAPSULE-BOX        C   117  missing    5  extra    0  max |dist| 2.7e-03  |pos| 8.8e-03  |normal| 9.6e-01
+  CAPSULE-CAPSULE    C   265  missing    0  extra    0  max |dist| 2.0e-07  |pos| 2.0e-05  |normal| 1.4e-02
+  SPHERE-BOX         C   203  missing  199  extra    0  max |dist| 1.0e-09  |pos| 7.5e-06  |normal| 2.2e-04
+  SPHERE-CAPSULE     C     5  missing    0  extra    0  max |dist| 5.6e-17  |pos| 4.2e-17  |normal| 1.6e-15
